@@ -348,9 +348,9 @@ function shell(){$('nav').innerHTML=MENU.map(([k,n,i])=>`<button class="dock-ite
  $('ttl').textContent=TT[tab];$('sub').textContent=tab=='kasir'?'Kasir: '+(sessionStorage.getItem('nama')||''):PERTAB.includes(tab)?(P.dari?(P.dari==P.sampai?tgl(P.dari):tgl(P.dari)+' – '+tgl(P.sampai)):'Seluruh waktu'):''}
 function go(k){tab=k;location.hash=k;render()}
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TT[k]&&k!=tab){tab=k;render()}});
-async function render(){if(!token)return;const my=++seq;shell();try{const h=await V[tab]();if(my!==seq)return;$('v').innerHTML=`<div class="view-enter">${h}</div>`;if(AFTER[tab])AFTER[tab]()}catch(e){if(e.message!=='login'&&my===seq)$('v').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}}
+async function render(quiet){if(!token)return;const my=++seq;shell();try{const h=await V[tab]();if(my!==seq)return;if(LAST.tab!==tab||LAST.html!==h){$('v').innerHTML=quiet?`<div>${h}</div>`:`<div class="view-enter">${h}</div>`;LAST={tab,html:h}}if(AFTER[tab])AFTER[tab]()}catch(e){if(e.message!=='login'&&my===seq)$('v').innerHTML=`<div class="card empty">${esc(e.message)}</div>`}}
 async function mulai(){$('login').hidden=true;$('app').hidden=false;await render()}
-const V={},AFTER={};
+const V={},AFTER={};let LAST={};
 const sB=t=>t.status=='VOID'?'<span class="bg bad">Dibatalkan</span>':'<span class="bg ok">Lunas</span>';
 const sS=t=>({POSTED:['Masuk akuntansi','ok'],PENDING:['Menunggu','n'],RETRY:['Mencoba ulang','wn'],GAGAL:['Gagal','bad'],BATAL:['Dibatalkan','n']}[t.sync_status]||[t.sync_status,'n']);
 const MET={TUNAI:'Tunai',QRIS:'QRIS',TRANSFER:'Transfer'};
@@ -429,7 +429,7 @@ V.integrasi=async()=>{const [s,l]=await Promise.all([j('/api/integrasi/status'),
  return `<div class="st"><div class="kpi"><span>Sistem Akuntansi (B)</span><b class="${s.sistem_b?'up':'dn'}">${s.sistem_b?'Terhubung':'Terputus'}</b><small>${esc(s.url)}</small></div><div class="kpi"><span>Sudah masuk akuntansi</span><b>${c.POSTED||0}</b></div><div class="kpi"><span>Menunggu</span><b>${c.PENDING||0}</b></div><div class="kpi"><span>Gagal / mencoba ulang</span><b class="${g?'dn':''}">${g}</b>${g?'<small><a href="#" onclick="event.preventDefault();ulangSemua()">Kirim ulang semua</a></small>':''}</div></div>
  <div class="card w" style="padding:0"><table><thead><tr><th>Waktu (WIB)<th>Transaksi<th class="r">Percobaan<th>Hasil<th>Keterangan</tr></thead><tbody>${l.map(x=>`<tr><td class="mu">${wibD(x.waktu)}<td>${esc(x.transaksi_id)}<td class="r">${x.percobaan}<td><span class="bg ${K[x.hasil]||'n'}">${esc(x.hasil)}</span><td>${esc(x.pesan||'')}</tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada pengiriman.</tr>'}</tbody></table></div>`};
 async function ulangSemua(){try{const d=await j('/api/integrasi/kirim-ulang-semua',{method:'POST'});toast(d.message);setTimeout(render,2000)}catch(e){toast(e.message,1)}}
-setInterval(()=>{const a=document.activeElement&&document.activeElement.tagName;if(token&&!$('app').hidden&&$('modal').hidden&&!['INPUT','SELECT'].includes(a)&&['riwayat','integrasi'].includes(tab))render()},5000);
+setInterval(()=>{const a=document.activeElement&&document.activeElement.tagName;if(token&&!$('app').hidden&&$('modal').hidden&&!['INPUT','SELECT'].includes(a)&&['riwayat','integrasi','laporan'].includes(tab))render(true)},5000);   // segarkan otomatis tanpa animasi ulang
 /* ---- awal ---- */
 (async function(){const t=localStorage.getItem('temaA2')||'dark';document.documentElement.dataset.theme=t;
  $('lgi').innerHTML=$('bi').innerHTML='48';$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');$('ki').innerHTML=ic('key');
