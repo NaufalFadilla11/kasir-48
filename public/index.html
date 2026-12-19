@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><title>Sistem Kasir</title>
+<html lang="id"><head><meta charset="utf-8"><title>Kasir 48</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f5f6f8;--sf:#fff;--sf2:#f9fafb;--bd:#e4e7ec;--tx:#101828;--mu:#667085;--ac:#0f766e;--ac2:#0d5f59;--acs:#e0f2f0;--ok:#067647;--oks:#dcfae6;--wn:#b54708;--wns:#fef0c7;--bad:#b42318;--bads:#fee4e2;--sh:0 1px 2px #1018280d,0 1px 3px #1018281a;--ch1:#0f766e;--ch2:#f79009}
-:root[data-theme=dark]{--bg:#0b0f14;--sf:#121820;--sf2:#0f141b;--bd:#242c38;--tx:#e8ebf0;--mu:#8e99aa;--ac:#2dd4bf;--ac2:#5eead4;--acs:#123533;--ok:#4ade80;--oks:#10301f;--wn:#fbbf24;--wns:#3a2c0a;--bad:#f87171;--bads:#3b1414;--sh:0 1px 2px #0006;--ch1:#2dd4bf;--ch2:#fbbf24}
+:root{--bg:#faf6f6;--sf:#fff;--sf2:#fbf3f4;--bd:#ecdcdf;--tx:#1a1214;--mu:#76666a;--ac:#c8002a;--ac2:#a80021;--acs:#fde7eb;--ok:#067647;--oks:#dcfae6;--wn:#b54708;--wns:#fef0c7;--bad:#b42318;--bads:#fee4e2;--sh:0 1px 2px #1a12140d,0 1px 3px #1a12141a;--ch1:#d4002a;--ch2:#2b2326}
+:root[data-theme=dark]{--bg:#0e0809;--sf:#171011;--sf2:#120c0d;--bd:#2e1f22;--tx:#f5eceb;--mu:#a8979a;--ac:#ff5671;--ac2:#ff8095;--acs:#33121b;--ok:#4ade80;--oks:#10301f;--wn:#fbbf24;--wns:#3a2c0a;--bad:#f87171;--bads:#3b1414;--sh:0 1px 2px #0006;--ch1:#ff4d6a;--ch2:#e9e2e3}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -81,12 +81,19 @@ details summary{cursor:pointer;color:var(--ac);font-size:12.5px;margin-top:4px}d
 .wm{position:absolute;inset:40% 0 auto;text-align:center;font:700 34px system-ui;color:#b42318;opacity:.25;transform:rotate(-14deg);pointer-events:none}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.st .kpi b{font-size:20px}
 @media print{body *{visibility:hidden}#struk,#struk *{visibility:visible}#struk{position:absolute;left:0;top:0;width:100%;max-width:none;border:0}}
+
+.logo{background:linear-gradient(135deg,#e6002e,#8f001c)!important;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.04em}
+.btn.p,:root[data-theme=dark] .btn.p{background:#c8002a;border-color:#c8002a;color:#fff}.btn.p:hover{background:#a80021}
+.top{border-top:4px solid var(--ac)}.side .brand b{letter-spacing:.01em}
+.kpi,.card{border-top:2px solid transparent}.kpi:hover{border-top-color:var(--ac)}
+th{color:var(--ac)}.grp{color:var(--ac);opacity:.85}
+.chip.on,.nv.on{box-shadow:inset 3px 0 0 var(--ac)}.chip.on{box-shadow:none}
 </style></head><body>
-<div id="login" class="lgo" hidden><div class="lgb card"><div class="logo" id="lgi"></div><h2 id="lgt">Sistem Kasir</h2><p class="mu">Masuk untuk mulai berjualan</p>
+<div id="login" class="lgo" hidden><div class="lgb card"><div class="logo" id="lgi"></div><h2 id="lgt">Kasir 48</h2><p class="mu">Masuk untuk mulai berjualan</p>
 <div class="fg"><div class="f"><label for="lu">Username</label><input id="lu" autocomplete="username"></div><div class="f"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')masuk()"></div></div>
 <button class="btn p" onclick="masuk()">Masuk</button><p id="lerr" class="err"></p></div></div>
 <div class="shell" id="app" hidden>
-<aside class="side" id="side"><div class="brand"><div class="logo" id="bi"></div><div><b id="bt">Sistem Kasir</b><small>Sistem A · penjualan</small></div></div><nav id="nav"></nav>
+<aside class="side" id="side"><div class="brand"><div class="logo" id="bi"></div><div><b id="bt">Kasir 48</b><small>Penjualan</small></div></div><nav id="nav"></nav>
 <div class="bt"><button class="nv" onclick="formPw()"><span id="ki"></span><span>Ganti password</span></button><button class="nv" onclick="tema()"><span id="ti"></span><span>Ganti tema</span></button><button class="nv" onclick="keluar()"><span id="oi"></span><span>Keluar</span></button></div></aside>
 <main><header class="top"><div style="display:flex;gap:10px;align-items:center"><button class="btn menu sm" onclick="$('side').classList.toggle('open')" id="mb" aria-label="Menu"></button><div><h1 id="ttl"></h1><div class="sub" id="sub"></div></div></div><div class="per" id="per"></div></header>
 <div class="content" id="v"></div></main></div>
@@ -108,7 +115,7 @@ const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+
 const tgl=t=>t?new Date(t+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'';
 const wibS=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB';
 const wibD=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
-let token=sessionStorage.getItem('token'),INFO={toko:'Toko',alamat:''},tab=(location.hash||'#kasir').slice(1),seq=0;
+let token=sessionStorage.getItem('token'),INFO={toko:'Kasir 48',alamat:''},tab=(location.hash||'#kasir').slice(1),seq=0;
 let P={preset:'hari',dari:'',sampai:''},S={q:'',status:'',cari:'',kat:'',kb:''},produk=[],cart=[],diskon=0,metode='TUNAI',byr='',valid={},bDown='';
 const TT={kasir:'Kasir',riwayat:'Riwayat Transaksi',barang:'Kelola Barang',laporan:'Laporan Penjualan',integrasi:'Integrasi Akuntansi'};
 const MENU=[['kasir','Kasir','cart'],['riwayat','Riwayat','clock'],['barang','Barang','box'],['laporan','Laporan','trend'],['integrasi','Integrasi','link']];
@@ -220,7 +227,7 @@ async function ulangSemua(){try{const d=await j('/api/integrasi/kirim-ulang-semu
 setInterval(()=>{const a=document.activeElement&&document.activeElement.tagName;if(token&&!$('app').hidden&&$('modal').hidden&&!['INPUT','SELECT'].includes(a)&&['riwayat','integrasi'].includes(tab))render()},5000);
 /* ---- awal ---- */
 (async function(){const t=localStorage.getItem('temaA')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;
- $('lgi').innerHTML=$('bi').innerHTML=ic('cart');$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');$('ki').innerHTML=ic('key');$('mb').innerHTML=ic('menu');
+ $('lgi').innerHTML=$('bi').innerHTML='48';$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');$('ki').innerHTML=ic('key');$('mb').innerHTML=ic('menu');
  try{INFO=await (await fetch('/api/info')).json();document.title='Kasir · '+INFO.toko;$('lgt').textContent=INFO.toko;$('bt').textContent=INFO.toko}catch(e){}
  setPreset('hari');if(!TT[tab])tab='kasir';token?mulai().catch(()=>{}):$('login').hidden=false})();
 </script></body></html>
