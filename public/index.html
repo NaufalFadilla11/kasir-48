@@ -458,6 +458,6 @@ setInterval(()=>{const a=document.activeElement&&document.activeElement.tagName;
 /* ---- awal ---- */
 (async function(){const t=localStorage.getItem('temaA2')||'dark';document.documentElement.dataset.theme=t;
  $('lgi').innerHTML=$('bi').innerHTML='48';$('ti').innerHTML=ic('sun');$('oi').innerHTML=ic('out');$('ki').innerHTML=ic('key');
- try{INFO=await (await fetch('/api/info')).json();document.title='Kasir · '+INFO.toko;$('lgt').textContent=INFO.toko;$('bt').textContent=INFO.toko}catch(e){}
+ try{INFO=await (await fetch('/api/info')).json();document.title=INFO.toko;$('lgt').textContent=INFO.toko;$('bt').textContent=INFO.toko}catch(e){}
  setPreset('hari');if(!TT[tab])tab='kasir';token?mulai().catch(()=>{}):$('login').hidden=false})();
 </script></body></html>
